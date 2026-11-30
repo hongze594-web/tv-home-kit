@@ -12,6 +12,7 @@ for variant,pkg in [('company','org.tvhomekit.company'),('family','org.tvhomekit
  if not match:raise SystemExit('Missing signing certificate digest.')
  certificates.add(match.group(1))
  manifest=(r/'build'/variant/'AndroidManifest.xml').read_text()
+ if 'android:versionName="0.1.0-alpha.2"' not in manifest:raise SystemExit('Legacy alpha.2 bundle requires alpha.2 APKs. Use scripts/company_web.py for the separate company task kit.')
  if 'android:debuggable="true"' in manifest:raise SystemExit('Refuse to publish local debug build.')
  target=d/src.name;shutil.copy2(src,target)
  artifacts.append({'file':target.name,'package':pkg,'sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
