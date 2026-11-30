@@ -1,0 +1,10 @@
+.local/
+build/
+dist/
+__pycache__/
+*.pyc
+*.keystore
+*.jks
+*.pem
+.env*
+.DS_Store

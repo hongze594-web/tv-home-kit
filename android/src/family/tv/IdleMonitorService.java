@@ -110,10 +110,11 @@ public class IdleMonitorService extends AccessibilityService implements DisplayM
   if(Intent.ACTION_SCREEN_OFF.equals(i.getAction())){interactive=false;resetForScreen(false);}
   else if(Intent.ACTION_SCREEN_ON.equals(i.getAction())){interactive=true;resetForScreen(true);}
   else if(Intent.ACTION_CLOSE_SYSTEM_DIALOGS.equals(i.getAction())){
-   String reason=i.getStringExtra("reason");if("homekey".equals(reason)||"recentapps".equals(reason)){AccessGate.lock();pausePlayback();lastRedirect=0;showHome(true,"system_home");}
+   String reason=i.getStringExtra("reason");if(!AccessGate.adult()&&("homekey".equals(reason)||"recentapps".equals(reason))){AccessGate.lock();pausePlayback();lastRedirect=0;showHome(true,"system_home");}
   }
  }};
  private void enforce(){
+  if(AccessGate.adult()){returningChild=false;hideShield();return;}
   boolean expired=ledger.sync();
   if(expired){
    idlePending=false;AccessGate.setChildOpen(false);pausePlayback();
@@ -134,18 +135,20 @@ public class IdleMonitorService extends AccessibilityService implements DisplayM
   boolean now=((PowerManager)getSystemService(POWER_SERVICE)).isInteractive();
   if(now!=interactive){interactive=now;resetForScreen(now);}
   enforce();
+  // Adult playback and even idle adult menus never enter the child/menu idle policy.
+  if(AccessGate.adult()){idlePending=false;lastInput=SystemClock.elapsedRealtime();h.postDelayed(this,500);return;}
   boolean ownPage=foreground.equals(GuardianPrefs.homePackage(IdleMonitorService.this));
   boolean cover=ownPage&&(ledger.p.getInt("uiPage",-1)==MainActivity.COVER||windowClass.equals(IdleActivity.class.getName())||windowClass.contains("FamilyDream"));
   boolean busy=playback!=null&&playback.busy(foreground,windowClass,ownPage);
   long elapsed=SystemClock.elapsedRealtime();
   if(busy)lastInput=elapsed; // A full 30 seconds begins when playback stops.
-  if(IdlePolicy.shouldStandby(elapsed,lastInput,now&&!displayOff&&!"1".equals(nativeMode),cover||foreground.equals(getPackageName())||foreground.isEmpty(),busy)){
+  if(IdlePolicy.shouldStandby(elapsed,lastInput,now&&!displayOff&&!"1".equals(nativeMode),cover||foreground.equals(getPackageName())||foreground.isEmpty(),busy,AccessGate.adult())){
    AccessGate.lock();pausePlayback();idlePending=true;showHome(false,"idle");lastInput=elapsed;
   }
   h.postDelayed(this,500);
  }};
  @Override protected void onServiceConnected(){
-  active=this;AccessGate.attach(this);ledger=new SessionStore(this);AccessGate.lock();
+  active=this;AccessGate.attach(this);ledger=new SessionStore(this);AccessGate.setChildOpen(false);
   NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
   nm.createNotificationChannel(new NotificationChannel("family_guard","家庭观看保护",NotificationManager.IMPORTANCE_LOW));
   Notification note=new Notification.Builder(this,"family_guard").setSmallIcon(android.R.drawable.ic_lock_lock)
@@ -176,7 +179,7 @@ public class IdleMonitorService extends AccessibilityService implements DisplayM
   if(ledger==null)return false;lastInput=SystemClock.elapsedRealtime();int k=e.getKeyCode();
   if(k==KeyEvent.KEYCODE_POWER||k==KeyEvent.KEYCODE_SLEEP){if(e.getAction()==KeyEvent.ACTION_DOWN)resetForScreen(false);return false;}
   if(k==KeyEvent.KEYCODE_WAKEUP){if(e.getAction()==KeyEvent.ACTION_UP)resetForScreen(true);return false;}
-  if(k==KeyEvent.KEYCODE_HOME){if(e.getAction()==KeyEvent.ACTION_UP){idlePending=false;AccessGate.lock();pausePlayback();lastRedirect=0;showHome(true,"home_key");}return true;}
+  if(k==KeyEvent.KEYCODE_HOME){if(AccessGate.adult())return false;if(e.getAction()==KeyEvent.ACTION_UP){idlePending=false;AccessGate.lock();pausePlayback();lastRedirect=0;showHome(true,"home_key");}return true;}
   if(!AccessGate.adult()&&(k==KeyEvent.KEYCODE_SETTINGS||k==KeyEvent.KEYCODE_MENU||k==KeyEvent.KEYCODE_APP_SWITCH||k==KeyEvent.KEYCODE_SEARCH||k==KeyEvent.KEYCODE_VOICE_ASSIST||k==KeyEvent.KEYCODE_ASSIST||k==KeyEvent.KEYCODE_TV_INPUT)){
    if(e.getAction()==KeyEvent.ACTION_UP)showHome(true,"restricted_key");return true;
   }
@@ -187,5 +190,5 @@ public class IdleMonitorService extends AccessibilityService implements DisplayM
  @Override public void onDisplayAdded(int id){}
  @Override public void onDisplayRemoved(int id){}
  @Override public void onInterrupt(){}
- @Override public void onDestroy(){active=null;if(playback!=null)playback.stop();if(powerThread!=null)powerThread.quitSafely();hideShield();AccessGate.disconnect();AccessGate.lock();h.removeCallbacksAndMessages(null);try{unregisterReceiver(screen);}catch(Exception ignored){}((DisplayManager)getSystemService(DISPLAY_SERVICE)).unregisterDisplayListener(this);super.onDestroy();}
+ @Override public void onDestroy(){active=null;if(playback!=null)playback.stop();if(powerThread!=null)powerThread.quitSafely();hideShield();AccessGate.disconnect();h.removeCallbacksAndMessages(null);try{unregisterReceiver(screen);}catch(Exception ignored){}((DisplayManager)getSystemService(DISPLAY_SERVICE)).unregisterDisplayListener(this);super.onDestroy();}
 }

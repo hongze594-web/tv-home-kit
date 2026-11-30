@@ -1,0 +1,10 @@
+{
+  "id":"skyworth-7t641-android13",
+  "model":"7T641_GT3T",
+  "fingerprint":"Skyworth/sky_mt9633_7T631/mt9633:13/TP1A.220624.021.A1/eng.www-da.20250104.151620:user/release-keys",
+  "status":"prototype-observed-public-build-not-device-validated",
+  "ad_packages":["com.tianci.ad","com.coocaa.screensaver"],
+  "boot_property":"persist.sys.bootvideo.time",
+  "boot_value":"1",
+  "notes":"Only the original private prototype has partial on-device evidence. Native first-frame branding and physical cold boot still require observation. Never extrapolate factory menu codes or these packages to other models."
+}

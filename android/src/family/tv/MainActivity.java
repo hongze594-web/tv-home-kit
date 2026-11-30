@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
   }
   guardRetry=0;android.util.DisplayMetrics dm=getResources().getDisplayMetrics();scale=Math.min(dm.widthPixels/1280f,dm.heightPixels/720f);
   prefs.edit().remove("homeOverridePausedUntil").putLong("lastHomeCreateUptime",SystemClock.elapsedRealtime()).apply();
-  ensureGuard();if(getIntent().getBooleanExtra("show_controls",false))home();else cover();
+  ensureGuard();route(getIntent());
  }
  static long lastGuardRequest;static int guardRetry;
  static void enableGuard(Context context){
@@ -61,11 +61,18 @@ public class MainActivity extends Activity {
   },350);
  }
  void ensureGuard(){try{enableGuard(this);}catch(SecurityException ignored){}}
- @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);if(ledger==null){recreate();return;}AccessGate.lock();adultGranted=false;ensureGuard();if(i.getBooleanExtra("show_controls",false))home();else cover();}
+ void route(Intent i){
+  adultGranted=AccessGate.adult();
+  if(adultGranted){elderMode=prefs.getBoolean("adultElderMode",false);if(!"idle".equals(i.getStringExtra("guard_reason"))||!resumed)adult();return;}
+  if(i.getBooleanExtra("show_controls",false))home();else cover();
+ }
+ @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);if(ledger==null){recreate();return;}ensureGuard();route(i);}
  @Override protected void onResume(){super.onResume();resumed=true;visible=true;if(ledger==null)return;ensureGuard();try{ledger.sync();}catch(RuntimeException unavailable){ledger=null;recreate();return;}
-  if((screen==ADULT||screen==APPS||screen==PHOTOS||(screen==CAST&&AccessGate.adult()))&&!adultGranted)home();
+  adultGranted=AccessGate.adult();
+  if(adultGranted){elderMode=prefs.getBoolean("adultElderMode",false);if(screen==HOME||screen==CHILD||screen==PIN)adult();}
+  else if(screen==ADULT||screen==APPS||screen==PHOTOS||screen==CAST)home();
   if(AccessGate.childMode()&&screen!=COVER&&screen!=PIN)childHub();
-  ready();if(screen==HOME)AccessGate.lock();if(screen==PIN)pin();handler.removeCallbacks(tick);handler.post(tick);
+  ready();if(screen==PIN)pin();handler.removeCallbacks(tick);handler.post(tick);
   if(screen==COVER&&coverAuto){handler.removeCallbacks(welcome);handler.postDelayed(welcome,8000);}
  }
  @Override protected void onPause(){super.onPause();visible=false;resumed=false;adultGranted=false;entered="";firstPattern="";handler.removeCallbacks(tick);handler.removeCallbacks(welcome);}
@@ -102,10 +109,12 @@ public class MainActivity extends Activity {
  void footer(String hint){gap(body,22);body.addView(text(hint,16,MUTED));updateTime();}
  void focusFirst(){if(!controls.isEmpty())controls.get(0).requestFocus();}
  void cover(){
-  AccessGate.lock();adultGranted=false;screen=COVER;currentPage=COVER;prefs.edit().putInt("uiPage",COVER).apply();clock=null;counter=null;status=null;pinDots=null;pinHelp=null;controls.clear();
+  adultGranted=AccessGate.adult();screen=COVER;currentPage=COVER;prefs.edit().putInt("uiPage",COVER).apply();clock=null;counter=null;status=null;pinDots=null;pinHelp=null;controls.clear();
   getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);coverAuto=!"idle".equals(getIntent().getStringExtra("guard_reason"));setContentView(coverAuto?ScreenArt.animated(this):ScreenArt.looping(this));handler.removeCallbacks(welcome);if(coverAuto)handler.postDelayed(welcome,8000);ready();
  }
+ void lockHome(){AccessGate.lock();adultGranted=false;home();}
  void home(){
+  if(AccessGate.adult()){adultGranted=true;adult();return;}
   AccessGate.lock();adultGranted=false;ledger.sync();if(AccessGate.childMode()){childHub();return;}page(HOME,"");
   LinearLayout hero=row();LinearLayout words=column();
   TextView h=text(Branding.title(this),49,INK);h.setTypeface(Typeface.DEFAULT_BOLD);words.addView(h);gap(words,18);words.addView(text("小小的好奇，大大的世界。",22,MUTED));gap(words,25);
@@ -148,13 +157,13 @@ public class MainActivity extends Activity {
     try{startActivity(new Intent().setComponent(new ComponentName("com.skyworth.smartcast","com.skyworth.smartcast.SmartCastActivity")));}
     catch(Exception e){Toast.makeText(this,"暂时无法打开投屏接收页",Toast.LENGTH_LONG).show();}
    }else requestAdult(false);
-  }));gap(body,16);body.addView(button("返回家庭首页",()->home()));
-  footer("菜单闲置 30 秒返回待机 · 已连接投屏时保持显示");focusFirst();
+  }));gap(body,16);body.addView(button("返回家长空间",()->adult()));
+  footer("成人模式不限时 · 不自动返回待机");focusFirst();
  }
  void unlockAdult(){
-  ledger.settle(ledger.locked());AccessGate.grant();adultGranted=true;adult();
+  ledger.settle(ledger.locked());AccessGate.grant();adultGranted=AccessGate.adult();prefs.edit().putBoolean("adultElderMode",elderMode).commit();adult();
  }
- boolean requireAdult(){if(adultGranted&&AccessGate.adult())return true;requestAdult(elderMode);return false;}
+ boolean requireAdult(){adultGranted=AccessGate.adult();if(adultGranted)return true;requestAdult(elderMode);return false;}
     long cooldown(){return Math.max(0,prefs.getLong("cooldown",0)-System.currentTimeMillis());}
     void requestAdult(boolean elder){elderMode=elder;entered="";firstPattern="";pin();}
     void pin(){
@@ -182,13 +191,13 @@ public class MainActivity extends Activity {
 
  void adult(){
   if(!requireAdult())return;page(ADULT,elderMode?"长辈空间":"爸爸妈妈");
-  title("家长空间",elderMode?"想看的，都在这里。":"今晚，一起看什么？","回到家庭首页或关闭屏幕后，家长权限会重新锁定。");gap(body,32);
+  title("家长空间",elderMode?"想看的，都在这里。":"今晚，一起看什么？","成人模式不限时，不自动待机；主动锁定或关屏后才重新上锁。");gap(body,32);
   LinearLayout apps=row();weighted(apps,button("CIBN 酷喵",()->launchAdult("com.cibn.tv")),75,false);weighted(apps,button("全部应用",()->allApps()),75,false);weighted(apps,button("原电视桌面",()->exitToOriginal()),75,true);body.addView(apps);gap(body,22);
   LinearLayout actions=row();weighted(actions,button("允许孩子继续",()->{if(!requireAdult())return;ledger.settle(false);Toast.makeText(this,ledger.quota()>0?"已允许使用今天的剩余时间":"今天已用完，可由家长重置额度",Toast.LENGTH_LONG).show();}),70,false);
   weighted(actions,button("每次 "+prefs.getInt("sessionMinutes",20)+" 分钟",()->{if(!requireAdult())return;prefs.edit().putInt("sessionMinutes",prefs.getInt("sessionMinutes",20)==20?30:20).commit();adult();}),70,false);
   weighted(actions,button("重置今日额度",()->resetQuota()),70,true);body.addView(actions);gap(body,22);
   LinearLayout extras=row();weighted(extras,button("更换家庭封面",()->{if(requireAdult())try{Branding.pick(this);}catch(Exception e){Toast.makeText(this,"本机没有文件选择器",Toast.LENGTH_LONG).show();}}),65,false);weighted(extras,button("投屏",()->{if(requireAdult())casting();}),65,true);body.addView(extras);flex();
-  body.addView(button("锁定并回到首页",()->home()));footer("儿童每日 30 分钟；每次结束后，继续观看需家长授权。");focusFirst();
+  body.addView(button("锁定并回到首页",()->lockHome()));footer("儿童每日 30 分钟；每次结束后，继续观看需家长授权。");focusFirst();
  }
  void resetQuota(){if(!requireAdult())return;new AlertDialog.Builder(this).setTitle("重新给予今天 30 分钟？").setMessage("这会结束当前计时，并重置今天的儿童额度。").setNegativeButton("取消",null).setPositiveButton("重置",(d,w)->{if(!requireAdult())return;prefs.edit().putString("day",ledger.day()).putLong("used",0).putLong("budget",0).putBoolean("childLocked",false).commit();Toast.makeText(this,"已恢复今天的额度",Toast.LENGTH_SHORT).show();}).show();}
  void exitToOriginal(){if(!requireAdult())return;try{startActivity(new Intent().setComponent(new ComponentName("com.tianci.movieplatform","com.coocaa.aigc.home.home.rootpage.HomeActivity")));}catch(Exception e){Toast.makeText(this,"原桌面暂时无法打开",Toast.LENGTH_LONG).show();}}
@@ -198,7 +207,7 @@ public class MainActivity extends Activity {
   List<ResolveInfo> found=getPackageManager().queryIntentActivities(query,0);Map<String,String> apps=new TreeMap<>();for(ResolveInfo r:found){String pkg=r.activityInfo.packageName;if(!pkg.equals(getPackageName())&&!pkg.equals(GuardianPrefs.guardPackage(this)))apps.put(r.loadLabel(getPackageManager()).toString(),pkg);}
   ScrollView scroll=new ScrollView(this);LinearLayout list=column();scroll.addView(list);body.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
   LinearLayout line=null;int n=0;for(Map.Entry<String,String> entry:apps.entrySet()){if(n%3==0){line=row();list.addView(line);gap(list,16);}final String pkg=entry.getValue();weighted(line,button(entry.getKey(),()->launchAdult(pkg)),72,n%3==2);n++;}
-  gap(body,20);body.addView(button("返回家长空间",()->adult()));footer("回到家庭首页或关屏后，家长权限重新锁定。");focusFirst();
+  gap(body,20);body.addView(button("返回家长空间",()->adult()));footer("成人模式保持解锁；主动锁定或关屏后重新上锁。");focusFirst();
  }
  @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==Branding.PICK&&result==RESULT_OK&&data!=null&&data.getData()!=null){if(!AccessGate.adult())return;try{Branding.save(this,data.getData());cover();}catch(Exception e){Toast.makeText(this,e.getMessage(),Toast.LENGTH_LONG).show();}}}
  @Override public boolean onKeyDown(int key,KeyEvent event){
@@ -211,7 +220,7 @@ public class MainActivity extends Activity {
  @Override public void onBackPressed(){
   if(ledger==null)return;
   if(screen==PIN&&!entered.isEmpty()){entered=entered.substring(0,entered.length()-1);StringBuilder dots=new StringBuilder();for(int i=0;i<6;i++)dots.append(i<entered.length()?"●   ":"○   ");pinDots.setText(dots.toString());return;}
-  if(screen==APPS&&adultGranted&&AccessGate.adult()){adult();return;}
+  if(AccessGate.adult()){adultGranted=true;adult();return;}
   home();
  }
 }

@@ -4,8 +4,8 @@ package family.tv;
 public final class IdlePolicy {
  public static final long TIMEOUT_MS=30000;
  private IdlePolicy(){}
- public static boolean shouldStandby(long now,long lastInput,boolean displayOn,boolean cover,boolean playback){
-  return displayOn&&!cover&&!playback&&now>=lastInput&&now-lastInput>=TIMEOUT_MS;
+ public static boolean shouldStandby(long now,long lastInput,boolean displayOn,boolean cover,boolean playback,boolean adult){
+  return !adult&&displayOn&&!cover&&!playback&&now>=lastInput&&now-lastInput>=TIMEOUT_MS;
  }
  public static boolean activeMediaState(int state){
   // Android PlaybackState: playing, fast-forwarding, rewinding, buffering, connecting.

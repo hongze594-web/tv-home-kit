@@ -1,0 +1,4 @@
+interface:
+  display_name: "电视首页改造"
+  short_description: "按机型核验、配置企业或家庭电视首页，并检查儿童返回路径与恢复方案"
+  default_prompt: "使用 $tv-home-customizer 检查我的电视兼容性，准备企业或家庭首页改造方案并验证恢复流程。"

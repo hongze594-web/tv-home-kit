@@ -7,8 +7,8 @@ import java.util.*;
 /** Signature-protected IPC; the ledger lives in the guardian, not the killable launcher. */
 final class GuardianPrefs implements SharedPreferences {
  final Context c;Bundle cache;long fetched;
- static String guardPackage(Context c){String p=c.getPackageName();return p.endsWith(".guard")?p:p+".android.guard";}
- static String homePackage(Context c){String p=c.getPackageName();return p.endsWith(".guard")?p.substring(0,p.length()-14):p;}
+ static String guardPackage(Context c){String p=c.getPackageName();return p.endsWith(".guard")?p:p+".guard";}
+ static String homePackage(Context c){String p=c.getPackageName();return p.endsWith(".guard")?p.substring(0,p.length()-".guard".length()):p;}
  static Uri uri(Context c){return Uri.parse("content://"+guardPackage(c)+".policy");}
  static SharedPreferences open(Context c){return c.getPackageName().endsWith(".guard")?c.getSharedPreferences("family_local",Context.MODE_PRIVATE):new GuardianPrefs(c);}
  static Bundle call(Context c,String method,String arg,Bundle extras){Bundle b=c.getContentResolver().call(uri(c),method,arg,extras);if(b==null)throw new IllegalStateException("Guardian unavailable");return b;}
