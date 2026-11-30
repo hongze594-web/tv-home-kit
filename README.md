@@ -1,12 +1,14 @@
 # TV Home Kit · 把大屏变成自己的空间
 
-[打开网页体验台](https://hongze594-web.github.io/tv-home-kit/) · [下载可离线打开的 Skill 包](https://github.com/hongze594-web/tv-home-kit/raw/refs/heads/main/tv-home-customizer-web.zip) · [下载首个实验版](https://github.com/hongze594-web/tv-home-kit/releases/tag/v0.1.0-alpha.2) · [新手安装](docs/quickstart.md) · [兼容性](docs/compatibility.md) · [恢复方法](docs/recovery.md) · [Agent Skill](skills/tv-home-customizer/SKILL.md)
+[配置我的会议室电视](https://hongze594-web.github.io/tv-home-kit/#company) · [打开网页体验台](https://hongze594-web.github.io/tv-home-kit/) · [下载可离线打开的 Skill 包](https://github.com/hongze594-web/tv-home-kit/raw/refs/heads/main/tv-home-customizer-web.zip) · [下载首个实验版](https://github.com/hongze594-web/tv-home-kit/releases/tag/v0.1.0-alpha.2) · [新手安装](docs/quickstart.md) · [兼容性](docs/compatibility.md) · [恢复方法](docs/recovery.md) · [Agent Skill](skills/tv-home-customizer/SKILL.md)
 
 一个从真实家庭电视改造中整理出的开源工具箱。企业电视显示公司Logo和会议入口；家庭电视提供儿童、爸爸妈妈和长辈入口。源码、制作流程、失败经验、只读诊断、受限的广告调整和恢复工具一起公开。
 
-**当前为 v0.1.0-alpha.2。公开APK尚未完成真机验收，不是所有品牌通用的一键刷机工具。** 原私人0.7样机的测试经验不能代替更换包名、签名和素材后的公开版本验收。
+**企业网页任务包为 0.2.0-company.1，家庭实验版为 v0.1.0-alpha.2。** 机型兼容性按现场测试记录。 原私人0.7样机的测试经验不能代替更换包名、签名和素材后的公开版本验收。
 
-打开网页可以试用儿童计时和会议室 Logo 预览，选好要求后复制给 AI 助手。下载带体验页的 Skill 包，解压后双击 `index.html` 也可以离线操作。[在线体验](https://hongze594-web.github.io/tv-home-kit/)
+会议室用户在网页选好 Logo 和所需功能，点 **下载我的电视方案**。解压后用 WorkBuddy 打开文件夹，发送「按我的电视方案配置这台会议室电视」。包内含企业 APK、项目级 Skill 和所选配置。[企业版操作手册](docs/company-workbuddy.md)
+
+家庭用户可在网页试用儿童计时，选好要求后复制给 AI 助手。下载带体验页的 Skill 包，解压后双击 `index.html` 也可以离线操作。[在线体验](https://hongze594-web.github.io/tv-home-kit/)
 
 ## 儿童每天能看多久？
 
@@ -49,7 +51,9 @@
 
 目前系统广告脚本只允许精确匹配一份创维固件；未知设备只读诊断。普通无障碍守护是反应式拦截，不等于Android设备所有者/DPC的Lock Task。要求强约束的公司或学校应先评估受管设备/商用显示终端。
 
-## 最快开始
+## 会议室方案与历史版本
+
+企业新装优先用上方会议室配置页。下面是家庭及 v0.1.0-alpha.2 手动安装路径。
 
 1. 看 [兼容表](docs/compatibility.md)，选择企业或家庭路线。
 2. 从Release下载所需APK、工具包、`bundle.json`、`SHA256SUMS`，按 [新手手册](docs/quickstart.md) 校验。

@@ -7,6 +7,8 @@ description: 为用户拥有或获授权的 Android 电视配置企业或家庭�
 
 把“能显示页面”与“能限制儿童、自动开机恢复、去掉广告”分别验收。先读仓库根目录 README 和 `docs/compatibility.md`；Skill 单独安装时，先定位用户下载的 TV Home Kit 源码目录，不假定它在 Skill 相邻路径。
 
+网页导出的会议室项目含 `request.json` 与 `setup.py`。在该项目根目录时，读取 `.codebuddy/skills/tv-home-customizer/SKILL.md`，使用随包企业流程。
+
 ## 选择路线
 
 - 企业：原生 Logo/封面、信号源、已有投屏/会议应用快捷入口。读取 [企业路线](references/company.md)。不把启动接收应用说成实现了 AirPlay、Miracast 或 HDMI 自动接管。

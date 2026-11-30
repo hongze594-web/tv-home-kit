@@ -45,7 +45,10 @@ def build(args):
   receiver='family.tv.CompanyBootReceiver' if edition=='company' else 'family.tv.BootReceiver'
   components+=f'<receiver android:name="{receiver}" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter></receiver>'
   if edition=='family':components+='<activity android:name="family.tv.IdleActivity" android:exported="false" android:screenOrientation="landscape"/>'
- manifest=f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{pkg}" android:versionCode="2" android:versionName="0.1.0-alpha.2"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/><uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/>'''
+ version_code,version_name=(3,'0.2.0-company.1') if edition=='company' else (2,'0.1.0-alpha.2')
+ if edition=='company':
+  components+='<provider android:name="family.tv.CompanyPlanProvider" android:authorities="org.tvhomekit.company.plan" android:exported="true" android:permission="android.permission.DUMP"/>'
+ manifest=f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{pkg}" android:versionCode="{version_code}" android:versionName="{version_name}"><uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33"/><uses-feature android:name="android.software.leanback" android:required="false"/><uses-feature android:name="android.hardware.touchscreen" android:required="false"/>'''
  if guard:manifest+=f'<permission android:name="{pkg}.ACCESS" android:protectionLevel="signature"/>'
  manifest+=''.join(f'<uses-permission android:name="{x}"/>' for x in permissions)
  manifest+='<queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent>'
