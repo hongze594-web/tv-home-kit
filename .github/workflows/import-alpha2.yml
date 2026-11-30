@@ -1,0 +1,67 @@
+name: Import and publish reviewed alpha.2
+on: workflow_dispatch
+permissions: {}
+concurrency: tv-home-kit-import-alpha2
+jobs:
+  validate:
+    if: github.repository == 'hongze594-web/tv-home-kit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify reviewed release input, signatures and source
+        shell: bash
+        run: |
+          echo 'b01f6e43a3c67342533c174a9b05996a52f9753f4fa4af395f00110eba5dbf6f  tvhk-alpha2-payload.zip' | sha256sum -c -
+          unzip -qo tvhk-alpha2-payload.zip -d "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          sha256sum -c SHA256SUMS
+          unzip -qo tv-home-kit-v0.1.0-alpha.2-source.zip -d "$RUNNER_TEMP/source"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-33' 'build-tools;35.0.0'
+          for apk in *.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk" | grep -F 'certificate SHA-256 digest: ee6444bd13317375a15a65ffa95ed2bd3f54689724bf28048752d8bd884be930'
+          done
+          cd "$RUNNER_TEMP/source/tv-home-kit"
+          cmp .github/workflows/ci.yml "$GITHUB_WORKSPACE/.github/workflows/ci.yml"
+          python3 scripts/check.py
+          python3 scripts/build.py --edition company
+          python3 scripts/build.py --edition family
+          python3 scripts/build.py --edition family --guard
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import source and publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          tag=v0.1.0-alpha.2
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag"; then echo 'Tag already exists'; exit 1; fi
+          echo 'b01f6e43a3c67342533c174a9b05996a52f9753f4fa4af395f00110eba5dbf6f  tvhk-alpha2-payload.zip' | sha256sum -c -
+          unzip -qo tvhk-alpha2-payload.zip -d "$RUNNER_TEMP/release"
+          (cd "$RUNNER_TEMP/release" && sha256sum -c SHA256SUMS)
+          unzip -qo "$RUNNER_TEMP/release/tv-home-kit-v0.1.0-alpha.2-source.zip" -d "$RUNNER_TEMP/source"
+          rsync -a --exclude='/.github/workflows/' "$RUNNER_TEMP/source/tv-home-kit/" ./
+          git rm --ignore-unmatch tv-home-kit-v0.1.0-alpha.1-source.zip tvhk-alpha2-payload.zip
+          git add --all
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish reviewed sources for v0.1.0-alpha.2'
+          git tag "$tag"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/$tag"
+          gh release create "$tag" "$RUNNER_TEMP"/release/* --verify-tag --prerelease --latest=false --draft --title 'TV Home Kit v0.1.0-alpha.2' --notes-file docs/release-notes-v0.1.0-alpha.2.md
+          gh release download "$tag" --dir "$RUNNER_TEMP/verify-assets"
+          (cd "$RUNNER_TEMP/verify-assets" && sha256sum -c SHA256SUMS)
+          gh release edit "$tag" --draft=false --prerelease --latest=false
