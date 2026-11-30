@@ -32,3 +32,8 @@ Logo仅打入本地APK，不进入Git；请用自己有权使用的PNG/JPEG并�
 ## 已知范围
 
 编译、策略测试、模拟ADB工作流和签名校验不证明电视上的HOME、自动启动、播放中到期或HDMI行为。请按acceptance.md另行验收。企业版和家庭版共用少量Java源，但各自manifest只注册所需入口；企业版不请求WRITE_SECURE_SETTINGS或无障碍权限。
+
+
+## 企业网页任务包
+
+用相同发布签名构建企业 APK 后运行 `python scripts/company_web.py build/company/tv-home-kit-company.apk /path/to/apksigner`，同时配置 JAVA_HOME。生成器核对签名证书，再更新 docs/company-bundle.js 和通用离线 ZIP。网页按用户当次选择在浏览器生成私人任务包。公开资产只含中性 APK 和工具。

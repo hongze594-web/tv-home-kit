@@ -1,5 +1,7 @@
 # 新手手册
 
+会议室用户可以直接[选择 Logo 并下载自己的电视方案](https://hongze594-web.github.io/tv-home-kit/#company)。[WorkBuddy 企业版步骤](company-workbuddy.md)。下文适用于 v0.1.0-alpha.2 手动安装。
+
 本版是实验版。首次建议在可恢复的闲置电视/盒子上试用；家庭强制限时尚不能向用户保证无法绕过。
 
 ## 1. 准备文件
