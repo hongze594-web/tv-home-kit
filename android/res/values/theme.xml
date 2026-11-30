@@ -1,0 +1,19 @@
+<resources>
+ <color name="family_background">#B8AB97</color>
+ <color name="family_card">#C5B8A4</color>
+ <color name="family_ink">#2D2924</color>
+ <color name="family_muted">#383026</color>
+ <color name="family_accent">#443020</color>
+ <style name="FamilyTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+  <item name="android:windowBackground">@color/family_background</item>
+  <item name="android:colorBackground">@color/family_background</item>
+  <item name="android:colorBackgroundFloating">@color/family_card</item>
+  <item name="android:colorAccent">@color/family_accent</item>
+  <item name="android:colorButtonNormal">@color/family_card</item>
+  <item name="android:textColorPrimary">@color/family_ink</item>
+  <item name="android:textColorSecondary">@color/family_muted</item>
+  <item name="android:windowSplashScreenBackground">@color/family_background</item>
+  <item name="android:statusBarColor">@color/family_background</item>
+  <item name="android:navigationBarColor">@color/family_background</item>
+ </style>
+</resources>
