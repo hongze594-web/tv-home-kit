@@ -21,7 +21,7 @@ GitHub仓库页 → Releases → Draft a new release → 选择tag → 填已实
 
 GitHub Actions在push/PR执行Python假设备测试、Java计时/权限测试、三个未签名APK的编译。CI不接家庭电视、不读私钥、不自动发布Release。编译产物不能直接安装，正式下载只认Release里的签名包。
 
-GitHub Pages可在Settings → Pages选择main分支的/docs，但本项目文档与简单下载页分开；若启用Pages，建议使用单独的Pages发布工作流把site目录上传，暂不自动开启。没有Pages时仓库README与Releases已经能完成下载和使用，不影响安装。
+网页体验台从 main 分支的 /docs 发布到 GitHub Pages。网页版 Skill 包位于仓库根目录，内含同一页 index.html、版本对应的 Skill 与工具包。维护页面时同步更新 ZIP，并验证在线和解压后的离线路径。此前 site 目录保留了早期下载页。
 
 ## 晋级标准
 

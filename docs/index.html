@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>TV Home Kit · 电视首页体验台</title><meta name="description" content="体验儿童观看时间与会议室首页，填写自己的电视改造需求，下载可离线打开的 TV Home Kit Skill。">
+<style>
+:root{--page:#eeeae0;--ink:#282d24;--muted:#51594e;--border:#c8c8b7;--green:#384b36;--paper:#f8f5ec;--lime:#d7e9a8;--screen:#d4c8af}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:22px}body{margin:0;color:var(--ink);background:var(--page);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--green);text-underline-offset:.22em}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8d5c0a;outline-offset:3px}button{color:inherit}button:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}.wrap{max-width:1232px;margin:0 auto;padding:0 44px}.nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:22px 0}.brand{font:700 21px/1.2 system-ui;text-decoration:none;letter-spacing:-1px;display:flex;align-items:center;gap:10px;color:var(--ink)}.mark{width:29px;height:21px;border:2px solid currentColor;border-radius:6px;position:relative}.mark:after{content:"";position:absolute;width:11px;height:2px;background:currentColor;left:7px;bottom:-6px}.navright{display:flex;align-items:center;gap:20px}.navright a{font-size:14px}.solid,.soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;border-radius:9px;padding:9px 17px;border:1px solid transparent;text-decoration:none;font-weight:650}.solid{background:var(--green);color:white}.soft{background:var(--paper);color:var(--ink);border-color:var(--border)}.solid:hover,.soft:hover{filter:brightness(.95)}h1,h2,h3,p{margin:0}.intro{padding:40px 0 24px}.intro h1{font-size:clamp(31px,4.2vw,58px);letter-spacing:-.055em;line-height:1.14;font-weight:710}.intro p{color:var(--muted);margin-top:13px}.tabs{display:inline-flex;gap:3px;padding:4px;background:#ddded1;border-radius:12px}.tabs button{border:0;background:transparent;border-radius:9px;padding:8px 20px;font-size:15px;font-weight:650}.tabs button[aria-pressed=true]{background:var(--green);color:#fff}.work{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(275px,1fr);gap:22px;margin:16px 0 30px;align-items:start}.stage{background:#c4c9b7;background-image:radial-gradient(ellipse at 18% 8%,#e3e1cf 0%,transparent 65%),linear-gradient(155deg,#cdd1be,#a6af9b);border-radius:20px;padding:22px 24px 18px;box-shadow:inset 0 0 0 1px #a9b19e}.stagebar{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#394738;margin-bottom:18px;gap:10px}.stagebar b{letter-spacing:.04em}.stage,.panel{min-width:0}.screen{width:100%;position:relative;aspect-ratio:16/9;min-height:250px;border:8px solid #242b25;border-radius:15px;overflow:hidden;background:linear-gradient(125deg,#dfd4be,#c4b59b);box-shadow:0 11px 22px #414b3c3d}.screen:after{position:absolute;content:"";inset:0;box-shadow:inset 0 0 0 1px #ffffff36;pointer-events:none}.inner{height:100%;padding:clamp(16px,2.2vw,31px);display:flex;flex-direction:column;justify-content:space-between;gap:8px}.shead{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:clamp(11px,1.3vw,16px);font-weight:630}.shead span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.shead span:last-child{flex:none;font-size:.85em}.screen h2{font-size:clamp(20px,2.5vw,35px);letter-spacing:-.04em;line-height:1.17}.ssub{font-size:clamp(11px,1.2vw,15px);color:#4d493c;margin-top:5px}.roles,.chips{display:flex;gap:7px;flex-wrap:wrap}.tile{border:1px solid #696a55;background:#f2e9d5;color:#32362b;border-radius:8px;padding:7px 12px;font-size:clamp(12px,1.15vw,16px);font-weight:600}.tile.primary{background:#3a4937;color:white;border-color:#3a4937}.timer{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:clamp(32px,4.5vw,62px);line-height:1;letter-spacing:-.075em}.bar{height:5px;width:100%;background:#b9b099;border-radius:12px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;background:#526743}.stand{width:25%;height:8px;margin:0 auto 16px;background:linear-gradient(#374038,#696f62);clip-path:polygon(30% 0,70% 0,74% 65%,100% 80%,100% 100%,0 100%,0 80%,26% 65%)}.ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ctrl button{min-height:36px;border:1px solid #7c8876;color:#2d392b;background:#d7dccb;padding:6px 12px;border-radius:7px;font-size:13px}.caption{font-size:13px;color:#344131;flex:1;min-width:125px}.panel{background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:21px}.panel h2,.needs h2{font-size:22px;letter-spacing:-.04em}.panel p,.needs>p{font-size:14px;color:var(--muted);margin:5px 0 14px}.field{display:grid;gap:5px;margin-top:12px;font-size:14px;font-weight:600}.field input:not([type=file]),.field textarea,.field select{width:100%;background:#fffdf8;color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:9px 11px;font-size:16px;font-weight:400}.field input[type=file]{max-width:100%;font-size:13px}.checks{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}.checks label{display:inline-flex;align-items:center;gap:5px}.checks input{accent-color:var(--green);height:16px;width:16px}.note{font-size:13px;color:var(--muted);margin-top:8px}.logo{max-height:74px;max-width:44%;object-fit:contain;align-self:flex-start}.needs{border-top:1px solid var(--border);padding:25px 0}.needgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:18px}.needgrid .field{margin:0}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.feed{font-size:14px;color:var(--green)}.guide{margin:8px 0 35px;border:1px solid var(--border);background:var(--paper);border-radius:12px;padding:13px 17px}.guide summary{cursor:pointer;font-weight:650}.guide ol{padding-left:22px}.guide p,.guide li{font-size:14px;margin:8px 0}.bottom{border-top:1px solid var(--border);padding:15px 0 28px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:840px){.wrap{padding:0 22px}.work{grid-template-columns:1fr}.intro{padding:28px 0 19px}.stage{padding:16px}.panel{padding:18px}.screen{min-height:210px}.needgrid{grid-template-columns:1fr}.guide{margin-bottom:22px}}
+@media(max-width:450px){.wrap{padding:0 13px}.nav{padding:14px 0}.navright{gap:9px}.navright>a:first-child{display:none}.stage{padding:12px}.inner{padding:13px}.screen{border-width:5px;min-height:192px}.stagebar{margin-bottom:10px}.tile{padding:6px 9px}.tabs button{padding:8px 15px}.work{gap:13px}.panel h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><div class="wrap"><nav class="nav" aria-label="主导航"><a class="brand" href="#top"><i class="mark" aria-hidden="true"></i>TV Home Kit</a><div class="navright"><a href="#how">使用方法</a><a class="solid skill-link" href="https://github.com/hongze594-web/tv-home-kit/raw/refs/heads/main/tv-home-customizer-web.zip">下载 Skill ↓</a></div></nav>
+<main id="top"><header class="intro"><h1>预览你的电视首页</h1><p>先体验孩子的观看时间，或换上会议室的 Logo。选好以后，把需求交给你的 AI 助手。</p></header>
+<div class="tabs" role="group" aria-label="使用场景"><button id="family" aria-pressed="true">家庭电视</button><button id="company" aria-pressed="false">公司会议室</button></div>
+<div class="work"><section class="stage" aria-label="交互式电视预览"><div class="stagebar"><b id="stageTitle">家庭首页</b><span>交互预览 · 演示数据</span></div><div class="screen"><div class="inner"><div class="shead"><span id="screenBrand"></span><span id="screenTag"></span></div><div id="scene" aria-live="polite"></div><div id="choices" class="roles"></div></div></div><div class="stand"></div><div class="ctrl"><p class="caption" id="guideText"></p><button id="restart">重新演示</button></div></section>
+<aside class="panel"><div id="familySettings"><h2>家长怎么设置</h2><p>首次进入儿童入口就开始计时。点预览中的按钮，可以快进到退出和到时锁定。</p><label class="field">单次观看<select id="session"><option value="20">20 分钟</option><option value="30">30 分钟</option></select></label><div class="field">每日额度</div><div>30 分钟</div><div class="note">切换单次时长会重新开始演示。正式家庭版需要首页和守护两个 APK。</div></div>
+<div id="companySettings" hidden><h2>配置会议室</h2><label class="field">会议室名称<input id="room" maxlength="40" value="我们的会议室"></label><label class="field">预览公司 Logo<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clearLogo" hidden type="button">移除预览图片</button><div class="note" id="logoMsg">图片仅在当前浏览器内预览。</div><fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-size:14px;font-weight:600;margin-bottom:5px">希望保留的入口</legend><div class="checks"><label><input type="checkbox" name="entry" value="投屏" checked>投屏</label><label><input type="checkbox" name="entry" value="HDMI" checked>HDMI</label><label><input type="checkbox" name="entry" value="会议应用" checked>会议应用</label></div></fieldset><div class="note">这里预览期望的布局。电视上的入口和启动行为需要按机型验证。</div></div></aside></div>
+<section class="needs" aria-labelledby="myNeeds"><h2 id="myNeeds">我的改造需求</h2><p>系统会把上面的选择一起整理成需求单。可以复制给 AI 助手，也可以保存到电脑。</p>
+<div class="needgrid"><label class="field">电视品牌、型号或固件（选填）<input id="model" maxlength="140" placeholder="例如：创维 65GT3T，Android 13"></label><label class="field">还有什么要求？（选填）<textarea id="extra" rows="2" maxlength="1500" placeholder="例如：我想知道关屏再开后，儿童的剩余时间是否保留。"></textarea></label></div>
+<div class="actions"><button id="copy" class="solid">复制给 AI 助手</button><button id="export" class="soft">保存需求单 .txt</button><span class="feed" role="status" id="result"></span></div>
+<details id="viewReq"><summary>查看生成的需求单</summary><pre id="output" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px"></pre></details></section>
+<details class="guide" id="how" open><summary>下载后怎么用？</summary><ol><li>点击「下载 Skill」，解压 ZIP，双击 <code>index.html</code>，可以继续离线体验。</li><li>打开支持 Skill、可使用本机工具的 AI 助手，将解压后的文件夹交给它，粘贴本页生成的需求单。包内含 <code>tv-home-customizer/SKILL.md</code>、机型资料和操作工具。</li><li>在自己的电视上先核对系统、固件和恢复路径，再按助手提示安装。浏览器演示不会连接电视。</li></ol><p>安装条件：支持第三方 APK 的 Android 8.0 及以上电视或盒子。家庭版安装工具目前仅放行兼容表中的精确创维固件。公开 APK 为实验版，企业版能否接管 HOME、投屏和 HDMI 取决于机型与已安装的应用。</p><p><a id="manual" href="https://github.com/hongze594-web/tv-home-kit/blob/v0.1.0-alpha.2/docs/quickstart.md">新手安装手册</a>　<a href="https://github.com/hongze594-web/tv-home-kit/blob/v0.1.0-alpha.2/docs/compatibility.md">机型兼容表</a>　<a href="https://github.com/hongze594-web/tv-home-kit/releases/tag/v0.1.0-alpha.2">下载电视 APK</a></p></details>
+</main><footer class="bottom"><span>TV Home Kit · v0.1.0-alpha.2 · MIT</span><a href="https://github.com/hongze594-web/tv-home-kit">GitHub 源码</a><a href="https://github.com/hongze594-web/tv-home-kit/releases/download/v0.1.0-alpha.2/tv-home-customizer-skill.zip">仅下载原版 Skill</a></footer></div>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const release = 'https://github.com/hongze594-web/tv-home-kit/tree/v0.1.0-alpha.2';
+let mode='family',page='home',session=20,base=20,used=0,elapsed=0,logoUrl='',logoRevision=0,companyPage='封面';
+const left=()=>Math.max(0,base-elapsed);
+const quota=()=>Math.max(0,30-used-elapsed);
+const minutes=m=>String(m).padStart(2,'0')+':00';
+const entries=()=>[...document.querySelectorAll('[name=entry]:checked')].map(e=>e.value);
+function node(tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function button(label,action,primary=false){const b=node('button',label,'tile'+(primary?' primary':''));b.onclick=action;byId('choices').append(b)}
+function gotoPage(next){page=next;render()}
+function reset(){base=session;used=elapsed=0;page='home';companyPage='封面';render()}
+function render(){
+ const family=mode==='family';byId('family').setAttribute('aria-pressed',String(family));byId('company').setAttribute('aria-pressed',String(!family));byId('familySettings').hidden=!family;byId('companySettings').hidden=family;
+ const scene=byId('scene');scene.replaceChildren();byId('choices').replaceChildren();
+ const heading=(s,sub)=>{scene.append(node('h2',s));if(sub)scene.append(node('p',sub,'ssub'))};
+ const counter=()=>{scene.append(node('div',minutes(left()),'timer'));const bar=node('div',undefined,'bar'),fill=node('i');fill.style.width=(100*left()/base)+'%';bar.append(fill);scene.append(bar,node('p','本次剩余时间','ssub'))};
+ byId('stageTitle').textContent=family?'家庭首页':'会议室首页';byId('screenBrand').textContent=family?'家庭电视':(byId('room').value.trim()||'我们的会议室');
+ if(family){
+  byId('screenTag').textContent=['adult','elder'].includes(page)?'已模拟解锁':'今日额度 30 分钟';
+  if(page==='home'){
+   heading('今天，谁来看电视？','儿童入口只打开 CIBN 酷喵。');
+   button('儿童入口',()=>gotoPage('play'),true);button('爸爸妈妈空间',()=>gotoPage('adult'));button('长辈空间',()=>gotoPage('elder'));
+   byId('guideText').textContent='点「儿童入口」试一次。家长密码验证在本页以演示代替。';
+  }else if(page==='play'){
+   heading('CIBN 酷喵');counter();button('模拟过 12 分钟',()=>{elapsed=Math.min(base,elapsed+12);gotoPage(left()?'play':'locked')},true);button('退出酷喵',()=>gotoPage('child'));button('快进到时',()=>{elapsed=base;gotoPage('locked')});
+   byId('guideText').textContent='真实电视按实际时间计时。演示通过按钮快进。';
+  }else if(page==='child'){
+   heading('儿童观影时间');counter();button('继续酷喵',()=>gotoPage('play'),true);button('快进到时',()=>{elapsed=base;gotoPage('locked')});
+   byId('guideText').textContent='退出会回到儿童页。重开酷喵沿用原来的截止时间。';
+  }else if(page==='locked'){
+   heading('今天先休息一下。','本次观看已结束，继续观看需要家长解锁。');
+   if(quota()>0)button('模拟家长允许剩余 '+quota()+' 分钟',()=>{used+=elapsed;elapsed=0;base=Math.min(session,30-used);gotoPage('resume')},true);
+   else button('演示次日新额度',reset,true);
+   byId('guideText').textContent=quota()>0?'剩下的 '+quota()+' 分钟可以留到稍后，由家长决定。':'当天 30 分钟额度用完，默认次日恢复。家长也可在电视上明确重置额度。';
+  }else if(page==='resume'){
+   heading('家长已允许继续','锁定成人空间并回到首页后，孩子可以再次进入。');
+   button('再次进入儿童入口',()=>gotoPage('play'),true);byId('guideText').textContent='新一轮只能使用当日剩余额度。';
+  }else{
+   heading(page==='adult'?'爸爸妈妈空间':'长辈空间','在电视上需要家长方向键密码。');
+   button('锁定并回到首页',()=>gotoPage('home'),true);byId('guideText').textContent='成人解锁后不限时，不自动跳待机。主动锁定、关屏或重启结束授权。';
+  }
+ }else{
+  byId('screenTag').textContent='会议室预览';
+  if(companyPage==='封面'){
+   if(logoUrl){const logo=node('img',undefined,'logo');logo.alt='本地选择的公司 Logo';logo.src=logoUrl;scene.append(logo)}
+   heading(byId('room').value.trim()||'我们的会议室');button('打开会议入口',()=>{companyPage='菜单';render()},true);byId('guideText').textContent='右侧或下方可以改会议室名称，选择一张本地 Logo。';
+  }else if(companyPage==='菜单'){
+   heading('选择会议功能',entries().length?'':'请在配置区选择希望保留的入口。');
+   entries().forEach((e,i)=>button(e,()=>{companyPage=e;render()},i===0));button('回到封面',()=>{companyPage='封面';render()});byId('guideText').textContent='点选入口可查看现场需要的条件。';
+  }else{
+   const tips={'投屏':'在电视上选择已安装的投屏接收应用，再用手机验证连接。','HDMI':'尝试打开电视的信号源设置，再选择笔记本所接的 HDMI 口。','会议应用':'在电视菜单配置已安装的会议应用后，即可打开。'};
+   heading(companyPage,tips[companyPage]);button('返回会议菜单',()=>{companyPage='菜单';render()},true);byId('guideText').textContent='这是网页演示。实际功能由电视系统与现场设备决定。';
+  }
+ }
+ updateBrief()
+}
+function brief(){
+ const family=mode==='family';const s=['请使用 $tv-home-customizer 帮我配置'+(family?'家庭电视。':'公司会议室电视。'),'设备：'+(byId('model').value.trim()||'型号和固件待确认')];
+ if(family)s.push('儿童仅进入酷喵。每次 '+session+' 分钟，每日额度 30 分钟。退出酷喵回儿童页，重开不延长。到时锁定，由家长决定是否允许当日剩余时间。成人/长辈密码解锁后不限时。');
+ else{s.push('会议室名称：'+(byId('room').value.trim()||'我们的会议室'),'希望显示的功能：'+(entries().join('、')||'仅品牌封面'));if(logoUrl)s.push('希望使用我在本地选择的 Logo，部署时由我提供文件。')}
+ const extra=byId('extra').value.trim();if(extra)s.push('我的补充要求：'+extra);
+ s.push('先确认电视系统、固件、所选应用与恢复方式，将现有功能和需要单独适配的要求列给我。','参考版本：'+release);return s.join('\n')
+}
+function updateBrief(){byId('output').textContent=brief();byId('result').textContent=''}
+for(const id of ['family','company'])byId(id).onclick=()=>{if(mode!==id){mode=id;reset()}};
+byId('restart').onclick=reset;byId('session').onchange=e=>{session=Number(e.target.value);reset()};byId('room').oninput=render;
+for(const e of document.querySelectorAll('[name=entry]'))e.onchange=()=>{companyPage='菜单';render()};
+byId('model').oninput=byId('extra').oninput=updateBrief;
+function clearLogo(){logoRevision++;if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl='';byId('file').value='';byId('clearLogo').hidden=true;byId('logoMsg').textContent='图片仅在当前浏览器内预览。';companyPage='封面';render()}
+byId('clearLogo').onclick=clearLogo;
+byId('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const rev=++logoRevision;
+ if(f.size>10*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){byId('logoMsg').textContent='请选择 10 MB 以内的 PNG、JPEG 或 WebP。';return}
+ const url=URL.createObjectURL(f),pic=new Image();pic.src=url;
+ try{await pic.decode();if(rev!==logoRevision){URL.revokeObjectURL(url);return}if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl=url;byId('clearLogo').hidden=false;byId('logoMsg').textContent='已在本机预览，图片不会写入需求单。';companyPage='封面';render()}catch{URL.revokeObjectURL(url);byId('logoMsg').textContent='图片无法读取，请重新选择。'}
+};
+byId('copy').onclick=async()=>{try{await navigator.clipboard.writeText(brief());byId('result').textContent='已复制，可粘贴到 AI 助手。'}catch{byId('viewReq').open=true;const range=document.createRange();range.selectNodeContents(byId('output'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);byId('result').textContent='需求单已选中，可手动复制或保存文件。'}};
+byId('export').onclick=()=>{const u=URL.createObjectURL(new Blob([brief()+'\n'],{type:'text/plain;charset=utf-8'}));const a=node('a');a.href=u;a.download='TV-Home-Kit-'+mode+'-需求单.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);byId('result').textContent='已生成需求单。'};
+render();
+</script></body></html>
